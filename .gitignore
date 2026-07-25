@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-check/
+dist-mobile-check/
+dist-mobile-final/
+dist-next/
+.vite/
+
+# Environment
+.env
+
+# Cache
+.npm-cache/
+
+# IntelliJ
+.idea/
+*.iml

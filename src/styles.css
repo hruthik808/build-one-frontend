@@ -1,0 +1,17 @@
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; overflow-x: hidden; }
+::selection { background: rgba(216, 120, 32, .28); }
+button, a { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease; }
+button:hover { transform: translateY(-1px); }
+[data-compact="true"] .MuiCardContent-root { padding-top: 16px !important; padding-bottom: 16px !important; }
+[data-compact="true"] .MuiTableCell-root { padding-top: 9px !important; padding-bottom: 9px !important; }
+
+@media (max-width: 600px) {
+  .MuiCardContent-root { padding: 18px !important; }
+  .MuiDialog-paper { margin: 16px !important; width: calc(100% - 32px) !important; }
+  .MuiDialogContent-root { padding-left: 18px !important; padding-right: 18px !important; }
+  .MuiTabs-root { max-width: 100%; }
+  .MuiToggleButtonGroup-root { max-width: 100%; }
+  .MuiToggleButton-root { padding-left: 10px !important; padding-right: 10px !important; }
+}

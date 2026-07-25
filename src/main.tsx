@@ -1,0 +1,12 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import ReactDOM from 'react-dom/client';
+import { CssBaseline, ThemeProvider, createTheme } from '@mui/material';
+import { BrowserRouter } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import App from './App';
+import './styles.css';
+
+const makeTheme=(dark:boolean,fontSize:string)=>createTheme({palette:{mode:dark?'dark':'light',primary:{main:'#D87820',contrastText:'#fff'},secondary:{main:'#163C4A'},background:{default:dark?'#10242d':'#E8EDF0',paper:dark?'#1B333D':'#fff'},text:{primary:dark?'#F2F6F7':'#17313A',secondary:dark?'#B6C3C8':'#60727A'}},shape:{borderRadius:16},typography:{fontFamily:'Inter, Roboto, Arial, sans-serif',fontSize:fontSize==='small'?13:fontSize==='large'?15:14,h4:{fontWeight:800}},components:{MuiPaper:{styleOverrides:{root:{backgroundColor:dark?'rgba(24,48,58,.9)':'rgba(255,255,255,.82)',backdropFilter:'blur(18px)',WebkitBackdropFilter:'blur(18px)',boxShadow:dark?'0 12px 32px rgba(0,0,0,.22)':'0 12px 32px rgba(16,44,55,.08)'}}},MuiDialog:{styleOverrides:{paper:{backgroundColor:dark?'rgba(24,48,58,.98)':'rgba(255,255,255,.94)'}}},MuiTextField:{defaultProps:{variant:'outlined'}}}});
+function Root(){const [dark,setDark]=useState(localStorage.getItem('buildone-theme')==='dark'),[fontSize,setFontSize]=useState(localStorage.getItem('font-size')||'medium'),[compact,setCompact]=useState(localStorage.getItem('compact')==='true');useEffect(()=>{const update=()=>{const nextDark=localStorage.getItem('buildone-theme')==='dark',nextFont=localStorage.getItem('font-size')||'medium',nextCompact=localStorage.getItem('compact')==='true';setDark(nextDark);setFontSize(nextFont);setCompact(nextCompact);document.documentElement.dataset.compact=String(nextCompact);document.documentElement.style.colorScheme=nextDark?'dark':'light'};update();window.addEventListener('buildone-settings-change',update);return()=>window.removeEventListener('buildone-settings-change',update)},[]);const theme=useMemo(()=>makeTheme(dark,fontSize),[dark,fontSize]);return <ThemeProvider theme={theme}><CssBaseline/><BrowserRouter><App/></BrowserRouter></ThemeProvider>}
+const queryClient=new QueryClient({defaultOptions:{queries:{retry:1,refetchOnWindowFocus:false}}});
+ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><QueryClientProvider client={queryClient}><Root/></QueryClientProvider></React.StrictMode>);
